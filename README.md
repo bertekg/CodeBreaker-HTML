@@ -2,11 +2,6 @@
 
 Gra logiczna w łamanie kodu – konwersja gry z MonoGame (C#) na HTML + JS (canvas). Bez bibliotek, bez instalacji.
 
-## Uruchomienie
-- Lokalnie: otwórz `index.html` w przeglądarce (działa bez serwera).
-- GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
-  Gra będzie pod adresem `https://<użytkownik>.github.io/<repozytorium>/`.
-
 ## Zasady
 Jedna cyfra występuje w kodzie tylko raz. Kolory: czerwona – brak w kodzie, niebieska – jest w innej pozycji, zielona – na właściwym miejscu.
 
