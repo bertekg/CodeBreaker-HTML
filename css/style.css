@@ -1,9 +1,7 @@
-html, body { margin: 0; height: 100%; background: #1b1d22; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: #020504; overflow: hidden; }
 body { display: flex; align-items: center; justify-content: center; }
 #game {
-  width: min(100vw, calc(100vh * 820 / 550));
-  height: auto; aspect-ratio: 820 / 550;
+  width: min(100vw, calc(100vh * 540 / 960)); width: min(100vw, calc(100dvh * 540 / 960));
+  height: auto; aspect-ratio: 540 / 960;
   touch-action: none; user-select: none; -webkit-user-select: none;
-  image-rendering: auto; box-shadow: 0 0 30px rgba(0,0,0,.6);
 }
-#loading { position: absolute; color: #ddd; font: 20px Arial, sans-serif; }

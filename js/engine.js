@@ -1,72 +1,74 @@
 'use strict';
-// Podstawy: rysowanie (odpowiednik SpriteBatch), wejście (klawiatura / mysz / dotyk / pad), przyciski, marker.
-
-const SCREEN_W = 820, SCREEN_H = 550;
-const COLOR = { black: '#000000', white: '#ffffff', red: '#ff0000', blue: '#0000ff',
-                green: '#008000', purple: '#800080', gray: '#808080' };
-
-// Rozmiary czcionek z plików .spritefont (punkty -> piksele przy 96 DPI)
-const PT = 96 / 72;
-const FONTS = { large: 80 * PT, big: 32 * PT, middle: 24 * PT, small: 18 * PT, little: 12 * PT };
-const FONT_FAMILY = 'Arial, Helvetica, sans-serif';
-const LINE_H = 1.15, ASCENT = 0.93;
+// Rysowanie (styl terminala), wejście, przycisk. Układ pionowy 540x960.
+const W = 540, H = 960;
+const COL = { fg: '#c9f7d6', dim: '#2f7d4a', acc: '#2cff6a', red: '#ff3b4e', blue: '#3d9bff', amber: '#ffb020', bg: '#04090a' };
+const FONTS = { title: 50, large: 80, big: 32, middle: 25, small: 19, little: 14 };
+const FF = '"Courier New",Courier,monospace';
+// czcionki systemowe dla chińskiego, japońskiego i koreańskiego (Courier New ich nie ma)
+const FF_CJK = {
+  zh: '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif',
+  ja: '"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif',
+  ko: '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif'
+};
+const ff = () => FF_CJK[Lang.code] || FF;
 
 class Gfx {
-  constructor(ctx) { this.ctx = ctx; this.cache = new Map(); }
-
-  measure(font, str) {
-    const px = FONTS[font], lines = String(str).split('\n');
-    this.ctx.font = `${px}px ${FONT_FAMILY}`;
-    let w = 0;
-    for (const l of lines) w = Math.max(w, this.ctx.measureText(l).width);
-    return { w, h: lines.length * px * LINE_H };
+  constructor(ctx) {
+    this.ctx = ctx;
+    this.bgc = this.layer(c => {
+      c.fillStyle = COL.bg; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(44,255,106,.05)';
+      for (let x = 0; x <= W; x += 30) { c.beginPath(); c.moveTo(x + .5, 0); c.lineTo(x + .5, H); c.stroke(); }
+      for (let y = 0; y <= H; y += 30) { c.beginPath(); c.moveTo(0, y + .5); c.lineTo(W, y + .5); c.stroke(); }
+      const g = c.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .72);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.7)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    });
+    this.scan = this.layer(c => { c.fillStyle = 'rgba(0,0,0,.2)'; for (let y = 0; y < H; y += 3) c.fillRect(0, y, W, 1); });
   }
-  text(font, str, x, y, color) {
-    const px = FONTS[font], c = this.ctx;
-    c.font = `${px}px ${FONT_FAMILY}`;
-    c.textBaseline = 'alphabetic';
-    c.textAlign = 'left';
-    c.fillStyle = color;
-    String(str).split('\n').forEach((l, i) => c.fillText(l, x, y + i * px * LINE_H + px * ASCENT));
-  }
-  textCentered(font, str, cx, cy, color) {
-    const m = this.measure(font, str);
-    this.text(font, str, cx - m.w / 2, cy - m.h / 2, color);
-  }
-  textCenterX(font, str, y, color) {
-    const m = this.measure(font, str);
-    this.text(font, str, SCREEN_W / 2 - m.w / 2, y, color);
-  }
-  rect(x, y, w, h, color) { this.ctx.fillStyle = color; this.ctx.fillRect(x, y, w, h); }
-
-  // Obrazek z opcjonalnym tintem (mnożenie kolorów jak w XNA)
-  image(img, x, y, w, h, color) {
-    if (w === undefined) { w = img.width; h = img.height; }
-    if (!color || color === COLOR.white) this.ctx.drawImage(img, x, y, w, h);
-    else this.ctx.drawImage(this.tinted(img, color), x, y, w, h);
-  }
-  tinted(img, color) {
-    const key = img.src + color;
-    let cv = this.cache.get(key);
-    if (!cv) {
-      cv = document.createElement('canvas');
-      cv.width = img.width; cv.height = img.height;
-      const c = cv.getContext('2d');
-      c.drawImage(img, 0, 0);
-      c.globalCompositeOperation = 'multiply';
-      c.fillStyle = color; c.fillRect(0, 0, cv.width, cv.height);
-      c.globalCompositeOperation = 'destination-in';
-      c.drawImage(img, 0, 0);
-      this.cache.set(key, cv);
+  layer(f) { const b = document.createElement('canvas'); b.width = W; b.height = H; f(b.getContext('2d')); return b; }
+  f(n) { this.ctx.font = `bold ${FONTS[n]}px ${ff()}`; }
+  lines(n, s, maxW = 1e9) {
+    this.f(n); const out = [];
+    for (const p of String(s).split('\n')) {
+      let cur = ''; const cj = !p.includes(' '), sep = cj ? '' : ' ';   // chiński/japoński: łamanie po znakach
+      for (const w of (cj ? Array.from(p) : p.split(' '))) {
+        const t = cur ? cur + sep + w : w;
+        if (cur && this.ctx.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t;
+      }
+      out.push(cur);
     }
-    return cv;
+    return out;
   }
+  h(n, s, maxW) { return this.lines(n, s, maxW).length * FONTS[n] * 1.2; }
+  text(n, s, x, y, col, al = 'l', maxW) {
+    const c = this.ctx, ls = this.lines(n, s, maxW), lh = FONTS[n] * 1.2;
+    this.f(n); c.textBaseline = 'top'; c.textAlign = al === 'c' ? 'center' : 'left';
+    c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 7;
+    ls.forEach((l, i) => c.fillText(l, x, y + i * lh));
+    c.shadowBlur = 0; return y + ls.length * lh;
+  }
+  mid(n, s, cx, cy, col) { this.text(n, s, cx, cy - this.h(n, s) / 2, col, 'c'); }
+  box(x, y, w, h, st, fl) {
+    const c = this.ctx; c.beginPath(); c.roundRect(x + .5, y + .5, w - 1, h - 1, 6);
+    if (fl) { c.fillStyle = fl; c.fill(); } c.strokeStyle = st; c.lineWidth = 1.5; c.stroke();
+  }
+  // kłódka (ikona); cross = przekreślona (zużyta próba)
+  lock(x, y, s, col, cross) {
+    const c = this.ctx, cx = x + s / 2, r = s * .22, by = y + s * .45, bw = s * .7, bh = s * .5;
+    c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = Math.max(2, s * .09); c.shadowColor = col; c.shadowBlur = 6;
+    c.beginPath(); c.moveTo(cx - r, by); c.lineTo(cx - r, by - r * .3); c.arc(cx, by - r * .3, r, Math.PI, 0); c.lineTo(cx + r, by); c.stroke();
+    c.beginPath(); c.roundRect(x + s * .15, by, bw, bh, s * .08); c.globalAlpha = .25; c.fill(); c.globalAlpha = 1; c.stroke();
+    c.beginPath(); c.arc(cx, by + bh * .4, s * .06, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(cx, by + bh * .45); c.lineTo(cx, by + bh * .75); c.stroke();
+    if (cross) { c.beginPath(); c.moveTo(x + s * .05, y + s * .95); c.lineTo(x + s * .95, y + s * .05); c.stroke(); }
+    c.restore();
+  }
+  bg() { this.ctx.drawImage(this.bgc, 0, 0); }
+  overlay() { this.ctx.drawImage(this.scan, 0, 0); }
 }
 
 const Input = {
   hitNext: new Set(), hit: new Set(), down: new Set(), cur: new Set(), prev: new Set(),
-  mouse: { x: -9999, y: -9999, down: false }, curDown: false, prevDown: false,
-  clearTouch: false, touchRelease: false,
+  mouse: { x: -9999, y: -9999, down: false }, curDown: false, prevDown: false, touchRelease: false,
   init(canvas) {
     window.addEventListener('keydown', e => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
@@ -77,85 +79,47 @@ const Input = {
     window.addEventListener('blur', () => this.down.clear());
     const pos = e => {
       const r = canvas.getBoundingClientRect();
-      this.mouse.x = (e.clientX - r.left) * SCREEN_W / r.width;
-      this.mouse.y = (e.clientY - r.top) * SCREEN_H / r.height;
+      this.mouse.x = (e.clientX - r.left) * W / r.width; this.mouse.y = (e.clientY - r.top) * H / r.height;
     };
     canvas.addEventListener('pointerdown', e => { pos(e); this.mouse.down = true; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', pos);
-    canvas.addEventListener('pointerup', e => {
-      pos(e); this.mouse.down = false;
-      if (e.pointerType !== 'mouse') this.touchRelease = true;
-    });
+    canvas.addEventListener('pointerup', e => { pos(e); this.mouse.down = false; if (e.pointerType !== 'mouse') this.touchRelease = true; });
     canvas.addEventListener('pointercancel', () => { this.mouse.down = false; });
-    canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { this.mouse.x = this.mouse.y = -9999; } });
+    canvas.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') this.mouse.x = this.mouse.y = -9999; });
   },
   readPad() {
-    const s = new Set();
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    const p = pads && pads[0];
+    const s = new Set(), pads = navigator.getGamepads ? navigator.getGamepads() : [], p = pads && pads[0];
     if (p) {
       const b = i => p.buttons[i] && p.buttons[i].pressed;
-      if (b(12) || p.axes[1] < -0.6) s.add('Pad:Up');
-      if (b(13) || p.axes[1] > 0.6) s.add('Pad:Down');
-      if (b(14) || p.axes[0] < -0.6) s.add('Pad:Left');
-      if (b(15) || p.axes[0] > 0.6) s.add('Pad:Right');
-      if (b(0)) s.add('Pad:A');
-      if (b(3)) s.add('Pad:Y');
-      if (b(4)) s.add('Pad:LB');
-      if (b(5)) s.add('Pad:RB');
-      if (b(8)) s.add('Pad:Back');
-      if (b(9)) s.add('Pad:Start');
+      if (b(12) || p.axes[1] < -.6) s.add('Pad:Up'); if (b(13) || p.axes[1] > .6) s.add('Pad:Down');
+      if (b(14) || p.axes[0] < -.6) s.add('Pad:Left'); if (b(15) || p.axes[0] > .6) s.add('Pad:Right');
+      if (b(0)) s.add('Pad:A'); if (b(3)) s.add('Pad:Y'); if (b(4)) s.add('Pad:LB');
+      if (b(5)) s.add('Pad:RB'); if (b(8)) s.add('Pad:Back'); if (b(9)) s.add('Pad:Start');
     }
     return s;
   },
   update() {
-    this.hit = this.hitNext; this.hitNext = new Set();
-    this.prev = this.cur;
+    this.hit = this.hitNext; this.hitNext = new Set(); this.prev = this.cur;
     this.cur = new Set([...this.down, ...this.readPad()]);
-    this.prevDown = this.curDown;
-    this.curDown = this.mouse.down;
+    this.prevDown = this.curDown; this.curDown = this.mouse.down;
   },
-  endFrame() {
-    if (this.touchRelease && !this.curDown) { this.mouse.x = this.mouse.y = -9999; this.touchRelease = false; }
-  },
-  // klawisz/przycisk pada wciśnięty w tej klatce (zbocze narastające)
-  pressed(...codes) { return codes.some(c => this.hit.has(c) || (c.startsWith('Pad:') && this.cur.has(c) && !this.prev.has(c))); }
+  endFrame() { if (this.touchRelease && !this.curDown) { this.mouse.x = this.mouse.y = -9999; this.touchRelease = false; } },
+  pressed(...k) { return k.some(c => this.hit.has(c) || (c.startsWith('Pad:') && this.cur.has(c) && !this.prev.has(c))); }
 };
 
 class Button {
-  constructor(img, font, x, y, text) {
-    this.img = img; this.font = font; this.x = x; this.y = y;
-    this.text = text || ''; this.isDisable = false; this.hover = false;
-    this.onClick = null; this.index = 0; this.penColor = COLOR.black;
-  }
-  get w() { return this.img.width; }
-  get h() { return this.img.height; }
-  label() { return typeof this.text === 'function' ? this.text() : this.text; }
+  constructor(f, x, y, w, h, t) { Object.assign(this, { f, x, y, w, h, t, off: false, hover: false, onClick: null }); }
   update() {
-    if (this.isDisable) return;
+    if (this.off) return;
     const m = Input.mouse;
     this.hover = m.x >= this.x && m.x < this.x + this.w && m.y >= this.y && m.y < this.y + this.h;
     if (this.hover && !Input.curDown && Input.prevDown && this.onClick) this.onClick(this);
   }
   draw(g) {
-    if (this.isDisable) return;
-    g.image(this.img, this.x, this.y, this.w, this.h, this.hover ? COLOR.gray : COLOR.white);
-    const t = this.label();
-    if (t) g.textCentered(this.font, t, this.x + this.w / 2, this.y + this.h / 2, this.penColor);
+    if (this.off) return;
+    const p = this.hover && Input.curDown;
+    g.box(this.x, this.y, this.w, this.h, this.hover ? COL.acc : COL.dim,
+      p ? 'rgba(44,255,106,.35)' : this.hover ? 'rgba(44,255,106,.15)' : 'rgba(44,255,106,.05)');
+    g.mid(this.f, typeof this.t === 'function' ? this.t() : this.t, this.x + this.w / 2, this.y + this.h / 2, this.hover ? COL.acc : COL.fg);
   }
-}
-
-// Marker z menu - przesuwany liniowo (Lerp bez ograniczeń, jak MathHelper.Lerp)
-class Marker {
-  constructor(img, maxIndex, start, end) {
-    this.img = img; this.index = 0; this.maxIndex = maxIndex; this.start = start; this.end = end; this.x = 0; this.y = 0;
-    this.update();
-  }
-  move(i) { this.index = i; this.update(); }
-  update() {
-    const t = this.index / this.maxIndex;
-    this.x = this.start.x + (this.end.x - this.start.x) * t;
-    this.y = this.start.y + (this.end.y - this.start.y) * t;
-  }
-  draw(g) { g.image(this.img, this.x, this.y, this.img.width, this.img.height, COLOR.purple); }
 }

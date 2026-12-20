@@ -27,83 +27,274 @@ const LANG_TEXT = {
  },
  "CodeLength": {
   "pl": "Długość kodu: ",
-  "en": "Code length: "
+  "en": "Code length: ",
+  "de": "Codelänge: ",
+  "zh": "代码长度：",
+  "cs": "Délka kódu: ",
+  "fr": "Longueur du code : ",
+  "it": "Lunghezza codice: ",
+  "ja": "コードの長さ：",
+  "ko": "코드 길이: ",
+  "pt": "Comprimento do código: ",
+  "es": "Longitud del código: ",
+  "uk": "Довжина коду: "
  },
  "IsLimitedAttempts": {
   "pl": "Ograniczona liczba prób: ",
-  "en": "Limited number of attempts: "
+  "en": "Limited number of attempts: ",
+  "de": "Begrenzte Versuche: ",
+  "zh": "限制尝试次数：",
+  "cs": "Omezený počet pokusů: ",
+  "fr": "Nombre d'essais limité : ",
+  "it": "Tentativi limitati: ",
+  "ja": "試行回数の制限：",
+  "ko": "시도 횟수 제한: ",
+  "pt": "Tentativas limitadas: ",
+  "es": "Intentos limitados: ",
+  "uk": "Обмежена кількість спроб: "
  },
  "NumberAttempts": {
   "pl": "Ilość prób: ",
-  "en": "Number of attempts: "
+  "en": "Number of attempts: ",
+  "de": "Anzahl Versuche: ",
+  "zh": "尝试次数：",
+  "cs": "Počet pokusů: ",
+  "fr": "Nombre d'essais : ",
+  "it": "Numero di tentativi: ",
+  "ja": "試行回数：",
+  "ko": "시도 횟수: ",
+  "pt": "Número de tentativas: ",
+  "es": "Número de intentos: ",
+  "uk": "Кількість спроб: "
  },
  "IsTimeLimitation": {
   "pl": "Ograniczenie czasowe: ",
-  "en": "Time limitation: "
+  "en": "Time limitation: ",
+  "de": "Zeitlimit aktiv: ",
+  "zh": "时间限制：",
+  "cs": "Časový limit: ",
+  "fr": "Limite de temps : ",
+  "it": "Limite di tempo: ",
+  "ja": "時間制限：",
+  "ko": "시간 제한: ",
+  "pt": "Limite de tempo: ",
+  "es": "Límite de tiempo: ",
+  "uk": "Обмеження часу: "
  },
  "TimeLimit": {
   "pl": "Limit czasu [s]: ",
-  "en": "Time limit [s]: "
+  "en": "Time limit [s]: ",
+  "de": "Zeitlimit [s]: ",
+  "zh": "时间限制[秒]：",
+  "cs": "Časový limit [s]: ",
+  "fr": "Limite de temps [s] : ",
+  "it": "Limite di tempo [s]: ",
+  "ja": "制限時間[秒]：",
+  "ko": "제한 시간 [초]: ",
+  "pt": "Limite de tempo [s]: ",
+  "es": "Límite de tiempo [s]: ",
+  "uk": "Ліміт часу [с]: "
  },
  "PlayingSound": {
   "pl": "Muzyka i efekty dźwiękowe: ",
-  "en": "Music and sound effects: "
+  "en": "Music and sound effects: ",
+  "de": "Musik und Soundeffekte: ",
+  "zh": "音乐和音效：",
+  "cs": "Hudba a zvuky: ",
+  "fr": "Musique et effets : ",
+  "it": "Musica ed effetti: ",
+  "ja": "音楽と効果音：",
+  "ko": "음악 및 효과음: ",
+  "pt": "Música e efeitos: ",
+  "es": "Música y efectos: ",
+  "uk": "Музика й ефекти: "
  },
  "MusicVolume": {
   "pl": "Głośność muzyki: ",
-  "en": "Music volume: "
+  "en": "Music volume: ",
+  "de": "Musiklautstärke: ",
+  "zh": "音乐音量：",
+  "cs": "Hlasitost hudby: ",
+  "fr": "Volume musique : ",
+  "it": "Volume musica: ",
+  "ja": "音楽の音量：",
+  "ko": "음악 볼륨: ",
+  "pt": "Volume da música: ",
+  "es": "Volumen de música: ",
+  "uk": "Гучність музики: "
  },
  "SoundsVolume": {
   "pl": "Głośność dzwięków: ",
-  "en": "Sounds volume: "
+  "en": "Sounds volume: ",
+  "de": "Effektlautstärke: ",
+  "zh": "音效音量：",
+  "cs": "Hlasitost zvuků: ",
+  "fr": "Volume effets : ",
+  "it": "Volume effetti: ",
+  "ja": "効果音の音量：",
+  "ko": "효과음 볼륨: ",
+  "pt": "Volume dos efeitos: ",
+  "es": "Volumen de efectos: ",
+  "uk": "Гучність ефектів: "
  },
  "LanguageSelected": {
   "pl": "Język: Polski",
-  "en": "Language: English"
+  "en": "Language: English",
+  "de": "Sprache: Deutsch"
  },
  "CreditsStart": {
   "pl": "Stworzone przez: ",
-  "en": "Developed by: "
+  "en": "Developed by: ",
+  "de": "Entwickelt von: ",
+  "zh": "开发者：",
+  "cs": "Vytvořil: ",
+  "fr": "Développé par : ",
+  "it": "Sviluppato da: ",
+  "ja": "開発：",
+  "ko": "개발: ",
+  "pt": "Desenvolvido por: ",
+  "es": "Desarrollado por: ",
+  "uk": "Розробник: "
  },
  "VersionInfo": {
   "pl": "Wersja: ",
-  "en": "Version: "
+  "en": "Version: ",
+  "de": "Version: ",
+  "zh": "版本：",
+  "cs": "Verze: ",
+  "fr": "Version : ",
+  "it": "Versione: ",
+  "ja": "バージョン：",
+  "ko": "버전: ",
+  "pt": "Versão: ",
+  "es": "Versión: ",
+  "uk": "Версія: "
  },
  "HelpLeftRight": {
-  "pl": "[Lewo lub A],[Prawo lub D] - Przesuń kursor w kodzie.",
-  "en": "[Left or A],[Right or D] - Move the cursor in the code."
+  "pl": "[Lewo lub A], [Prawo lub D] - Przesuń kursor między cyframi kodu.",
+  "en": "[Left or A], [Right or D] - Move the cursor along the code.",
+  "de": "[Links oder A], [Rechts oder D] - Cursor durch den Code bewegen.",
+  "zh": "[左或A]、[右或D] - 在代码中移动光标。",
+  "cs": "[Vlevo nebo A], [Vpravo nebo D] - Posun kurzoru po kódu.",
+  "fr": "[Gauche ou A], [Droite ou D] - Déplacer le curseur dans le code.",
+  "it": "[Sinistra o A], [Destra o D] - Sposta il cursore lungo il codice.",
+  "ja": "[左またはA]、[右またはD] - カーソルを移動します。",
+  "ko": "[왼쪽 또는 A], [오른쪽 또는 D] - 커서를 옮깁니다.",
+  "pt": "[Esquerda ou A], [Direita ou D] - Mover o cursor ao longo do código.",
+  "es": "[Izquierda o A], [Derecha o D] - Mover el cursor por el código.",
+  "uk": "[Вліво або A], [Вправо або D] - Пересунути курсор по коду."
  },
  "HelpUpDown": {
-  "pl": "[Góra lub W],[Dół lub S] -  Zmiana wartości wskazanej cyfry.",
-  "en": "[Up or W],[Down or S] - Change the value of the indicated digit."
+  "pl": "[Góra lub W], [Dół lub S] - Zmień wybraną cyfrę.",
+  "en": "[Up or W], [Down or S] - Change the selected digit.",
+  "de": "[Hoch oder W], [Runter oder S] - Markierte Ziffer ändern.",
+  "zh": "[上或W]、[下或S] - 更改所选数字。",
+  "cs": "[Nahoru nebo W], [Dolů nebo S] - Změna vybrané číslice.",
+  "fr": "[Haut ou W], [Bas ou S] - Changer le chiffre sélectionné.",
+  "it": "[Su o W], [Giù o S] - Cambia la cifra selezionata.",
+  "ja": "[上またはW]、[下またはS] - 選択した数字を変更します。",
+  "ko": "[위 또는 W], [아래 또는 S] - 선택한 숫자를 바꿉니다.",
+  "pt": "[Cima ou W], [Baixo ou S] - Alterar o dígito selecionado.",
+  "es": "[Arriba o W], [Abajo o S] - Cambiar el dígito seleccionado.",
+  "uk": "[Вгору або W], [Вниз або S] - Змінити вибрану цифру."
  },
  "HelpSpace": {
-  "pl": "[Spacja lub Przycisk A] - Sprawdź aktualny kod.",
-  "en": "[Space or Game Pad A] - Check current code."
+  "pl": "[Spacja lub przycisk A] - Sprawdź wpisany kod.",
+  "en": "[Space or Gamepad A] - Check the current code.",
+  "de": "[Leertaste oder Gamepad A] - Aktuellen Code prüfen.",
+  "zh": "[空格或手柄A] - 检查当前代码。",
+  "cs": "[Mezerník nebo A na gamepadu] - Zkontrolovat zadaný kód.",
+  "fr": "[Espace ou A manette] - Vérifier le code saisi.",
+  "it": "[Spazio o A del gamepad] - Controlla il codice inserito.",
+  "ja": "[スペースまたはパッドA] - 入力したコードを判定します。",
+  "ko": "[스페이스 또는 패드 A] - 입력한 코드를 확인합니다.",
+  "pt": "[Espaço ou A do comando] - Verificar o código introduzido.",
+  "es": "[Espacio o A del mando] - Comprobar el código introducido.",
+  "uk": "[Пробіл або A на геймпаді] - Перевірити введений код."
  },
  "HelpEsc": {
-  "pl": "[Escape lub Back] - Powrót do menu głównego.",
-  "en": "[Escape or Back] - Return to main menu."
+  "pl": "[Escape lub Back] - Wróć do menu głównego.",
+  "en": "[Escape or Back] - Return to the main menu.",
+  "de": "[Escape oder Zurück] - Zurück zum Hauptmenü.",
+  "zh": "[Esc或返回] - 返回主菜单。",
+  "cs": "[Esc nebo Zpět] - Návrat do hlavního menu.",
+  "fr": "[Échap ou Retour] - Revenir au menu principal.",
+  "it": "[Esc o Indietro] - Torna al menu principale.",
+  "ja": "[Escまたは戻る] - メインメニューに戻ります。",
+  "ko": "[Esc 또는 뒤로] - 메인 메뉴로 돌아갑니다.",
+  "pt": "[Esc ou Voltar] - Voltar ao menu principal.",
+  "es": "[Esc o Atrás] - Volver al menú principal.",
+  "uk": "[Esc або Назад] - Повернутися до головного меню."
  },
  "HelpSingleDigitOnce": {
-  "pl": "Pojedyncza cyfra może wystąpić w kodzie tylko raz!",
-  "en": "A single digit can occur only once in the code!"
+  "pl": "Każda cyfra może wystąpić w kodzie tylko raz!",
+  "en": "Each digit can appear only once in the code!",
+  "de": "Jede Ziffer darf im Code nur einmal vorkommen!",
+  "zh": "代码中每个数字只能出现一次！",
+  "cs": "Každá číslice se v kódu může vyskytnout jen jednou!",
+  "fr": "Chaque chiffre ne peut apparaître qu'une seule fois dans le code !",
+  "it": "Ogni cifra può comparire una sola volta nel codice!",
+  "ja": "各数字はコードの中で一度しか使われません！",
+  "ko": "각 숫자는 코드에 한 번만 나옵니다!",
+  "pt": "Cada dígito só pode aparecer uma vez no código!",
+  "es": "¡Cada dígito solo puede aparecer una vez en el código!",
+  "uk": "Кожна цифра може зустрічатися в коді лише один раз!"
  },
  "HelpColorsOption": {
-  "pl": "Znaczenia kolorów cyfr:",
-  "en": "Color meanings of the digits:"
+  "pl": "Znaczenie kolorów cyfr:",
+  "en": "What the digit colors mean:",
+  "de": "Bedeutung der Ziffernfarben:",
+  "zh": "数字颜色的含义：",
+  "cs": "Význam barev číslic:",
+  "fr": "Signification des couleurs :",
+  "it": "Significato dei colori:",
+  "ja": "数字の色の意味：",
+  "ko": "숫자 색상의 의미:",
+  "pt": "Significado das cores dos dígitos:",
+  "es": "Significado de los colores de los dígitos:",
+  "uk": "Що означають кольори цифр:"
  },
  "HelpColorRed": {
-  "pl": "[CZERWONA] - Nie występuje w kodzie.",
-  "en": "[RED] - Not present in the code."
+  "pl": "[CZERWONA] - Nie ma jej w kodzie.",
+  "en": "[RED] - Not in the code.",
+  "de": "[ROT] - Nicht im Code.",
+  "zh": "[红色] - 不在代码中。",
+  "cs": "[ČERVENÁ] - V kódu není.",
+  "fr": "[ROUGE] - Absent du code.",
+  "it": "[ROSSO] - Non è nel codice.",
+  "ja": "[赤] - コードに含まれていません。",
+  "ko": "[빨강] - 코드에 없습니다.",
+  "pt": "[VERMELHO] - Não está no código.",
+  "es": "[ROJO] - No está en el código.",
+  "uk": "[ЧЕРВОНА] - Немає в коді."
  },
  "HelpColorBlue": {
-  "pl": "[NIEBIESKA] - Pojawia się w kodzie w innej pozycji.",
-  "en": "[BLUE] - Appears in the code in a different position."
+  "pl": "[NIEBIESKA] - Jest w kodzie, ale na innym miejscu.",
+  "en": "[BLUE] - In the code, but in a different position.",
+  "de": "[BLAU] - Im Code, aber an anderer Stelle.",
+  "zh": "[蓝色] - 在代码中，但位置不对。",
+  "cs": "[MODRÁ] - Je v kódu, ale na jiném místě.",
+  "fr": "[BLEU] - Dans le code, mais ailleurs.",
+  "it": "[BLU] - È nel codice, ma in un'altra posizione.",
+  "ja": "[青] - コードに含まれていますが、位置が違います。",
+  "ko": "[파랑] - 코드에 있지만 위치가 다릅니다.",
+  "pt": "[AZUL] - Está no código, mas noutra posição.",
+  "es": "[AZUL] - Está en el código, pero en otra posición.",
+  "uk": "[СИНЯ] - Є в коді, але на іншому місці."
  },
  "HelpColorGreen": {
-  "pl": "[ZIELONA] - Jest na prawidłowej pozycji.",
-  "en": "[GREEN] - Is in the correct position."
+  "pl": "[ZIELONA] - Jest na właściwym miejscu.",
+  "en": "[GREEN] - In the correct position.",
+  "de": "[GRÜN] - An der richtigen Stelle.",
+  "zh": "[绿色] - 位置正确。",
+  "cs": "[ZELENÁ] - Je na správném místě.",
+  "fr": "[VERT] - Bien placé.",
+  "it": "[VERDE] - È nella posizione giusta.",
+  "ja": "[緑] - 位置が合っています。",
+  "ko": "[초록] - 위치가 맞습니다.",
+  "pt": "[VERDE] - Está na posição certa.",
+  "es": "[VERDE] - Está en la posición correcta.",
+  "uk": "[ЗЕЛЕНА] - На правильному місці."
  },
  "DebugMarkerIndex": {
   "pl": "Marker, indeks: ",
@@ -119,43 +310,143 @@ const LANG_TEXT = {
  },
  "GameRemainingAttempts": {
   "pl": "Pozostałe próby:\n",
-  "en": "Remaining attempts:\n"
+  "en": "Remaining attempts:\n",
+  "de": "Verbleibende Versuche:\n",
+  "zh": "剩余尝试：\n",
+  "cs": "Zbývající pokusy:\n",
+  "fr": "Essais restants :\n",
+  "it": "Tentativi rimasti:\n",
+  "ja": "残りの試行：\n",
+  "ko": "남은 시도:\n",
+  "pt": "Tentativas restantes:\n",
+  "es": "Intentos restantes:\n",
+  "uk": "Залишилось спроб:\n"
  },
  "GameNumberOfAttempts": {
   "pl": "Ilość prób:\n",
-  "en": "Number of attempts:\n"
+  "en": "Number of attempts:\n",
+  "de": "Anzahl Versuche:\n",
+  "zh": "尝试次数：\n",
+  "cs": "Počet pokusů:\n",
+  "fr": "Nombre d'essais :\n",
+  "it": "Numero di tentativi:\n",
+  "ja": "試行回数：\n",
+  "ko": "시도 횟수:\n",
+  "pt": "Número de tentativas:\n",
+  "es": "Número de intentos:\n",
+  "uk": "Кількість спроб:\n"
  },
  "GameRemainingTime": {
   "pl": "Pozostały czas:\n{0:N1}",
-  "en": "Remaining time:\n{0:N1}"
+  "en": "Remaining time:\n{0:N1}",
+  "de": "Verbleibende Zeit:\n{0:N1}",
+  "zh": "剩余时间：\n{0:N1}",
+  "cs": "Zbývající čas:\n{0:N1}",
+  "fr": "Temps restant :\n{0:N1}",
+  "it": "Tempo rimasto:\n{0:N1}",
+  "ja": "残り時間：\n{0:N1}",
+  "ko": "남은 시간:\n{0:N1}",
+  "pt": "Tempo restante:\n{0:N1}",
+  "es": "Tiempo restante:\n{0:N1}",
+  "uk": "Залишилось часу:\n{0:N1}"
  },
  "FinishWin": {
   "pl": "!!! WYGRAŁEŚ !!!",
-  "en": " !!! You WIN !!!"
+  "en": " !!! You WIN !!!",
+  "de": "!!! GEWONNEN !!!",
+  "zh": "!!! 你赢了 !!!",
+  "cs": "!!! VYHRÁL JSI !!!",
+  "fr": "!!! VOUS AVEZ GAGNÉ !!!",
+  "it": "!!! HAI VINTO !!!",
+  "ja": "!!! 勝利 !!!",
+  "ko": "!!! 승리 !!!",
+  "pt": "!!! GANHASTE !!!",
+  "es": "¡¡¡ HAS GANADO !!!",
+  "uk": "!!! ВИ ПЕРЕМОГЛИ !!!"
  },
  "FinishLost": {
   "pl": "!!! PRZEGRAŁEŚ !!!",
-  "en": " !!! You LOST !!!"
+  "en": " !!! You LOST !!!",
+  "de": "!!! VERLOREN !!!",
+  "zh": "!!! 你输了 !!!",
+  "cs": "!!! PROHRÁL JSI !!!",
+  "fr": "!!! VOUS AVEZ PERDU !!!",
+  "it": "!!! HAI PERSO !!!",
+  "ja": "!!! 敗北 !!!",
+  "ko": "!!! 패배 !!!",
+  "pt": "!!! PERDESTE !!!",
+  "es": "¡¡¡ HAS PERDIDO !!!",
+  "uk": "!!! ВИ ПРОГРАЛИ !!!"
  },
  "FinishRemainingTime": {
   "pl": "Pozostały czas: {0:N3} [s]",
-  "en": "Remaining time: {0:N3} [s]"
+  "en": "Remaining time: {0:N3} [s]",
+  "de": "Verbleibende Zeit: {0:N3} [s]",
+  "zh": "剩余时间：{0:N3} [秒]",
+  "cs": "Zbývající čas: {0:N3} [s]",
+  "fr": "Temps restant : {0:N3} [s]",
+  "it": "Tempo rimasto: {0:N3} [s]",
+  "ja": "残り時間：{0:N3} [秒]",
+  "ko": "남은 시간: {0:N3} [초]",
+  "pt": "Tempo restante: {0:N3} [s]",
+  "es": "Tiempo restante: {0:N3} [s]",
+  "uk": "Залишилось часу: {0:N3} [с]"
  },
  "FinishPlayingTime": {
   "pl": "Czas gry: {0:N3} [s]",
-  "en": "Playing time: {0:N3} [s]"
+  "en": "Playing time: {0:N3} [s]",
+  "de": "Spielzeit: {0:N3} [s]",
+  "zh": "游戏时间：{0:N3} [秒]",
+  "cs": "Herní čas: {0:N3} [s]",
+  "fr": "Temps de jeu : {0:N3} [s]",
+  "it": "Tempo di gioco: {0:N3} [s]",
+  "ja": "プレイ時間：{0:N3} [秒]",
+  "ko": "플레이 시간: {0:N3} [초]",
+  "pt": "Tempo de jogo: {0:N3} [s]",
+  "es": "Tiempo de juego: {0:N3} [s]",
+  "uk": "Час гри: {0:N3} [с]"
  },
  "FinishRemainingAttempts": {
   "pl": "Pozostało prób: ",
-  "en": "Remaining attempts: "
+  "en": "Remaining attempts: ",
+  "de": "Verbleibende Versuche: ",
+  "zh": "剩余尝试：",
+  "cs": "Zbývající pokusy: ",
+  "fr": "Essais restants : ",
+  "it": "Tentativi rimasti: ",
+  "ja": "残りの試行：",
+  "ko": "남은 시도: ",
+  "pt": "Tentativas restantes: ",
+  "es": "Intentos restantes: ",
+  "uk": "Залишилось спроб: "
  },
  "FinishNumberOfAttempts": {
   "pl": "Liczba prób: ",
-  "en": "Number of attempts: "
+  "en": "Number of attempts: ",
+  "de": "Anzahl Versuche: ",
+  "zh": "尝试次数：",
+  "cs": "Počet pokusů: ",
+  "fr": "Nombre d'essais : ",
+  "it": "Numero di tentativi: ",
+  "ja": "試行回数：",
+  "ko": "시도 횟수: ",
+  "pt": "Número de tentativas: ",
+  "es": "Número de intentos: ",
+  "uk": "Кількість спроб: "
  },
  "FinishCorrectCode": {
   "pl": "Poprawny kod: ",
-  "en": "Correct code: "
+  "en": "Correct code: ",
+  "de": "Richtiger Code: ",
+  "zh": "正确代码：",
+  "cs": "Správný kód: ",
+  "fr": "Code correct : ",
+  "it": "Codice corretto: ",
+  "ja": "正解のコード：",
+  "ko": "정답 코드: ",
+  "pt": "Código correto: ",
+  "es": "Código correcto: ",
+  "uk": "Правильний код: "
  },
  "FinishPlayAgain": {
   "pl": "Naciśnij [Enter lub Start] aby zagrać ponownie",
@@ -166,36 +457,116 @@ const LANG_TEXT = {
   "en": "Press [Escape or Back] to go back Main Menu"
  },
  "GameInstuction": {
-  "pl": "Instrukcja gry",
-  "en": "Game instruction"
+  "pl": "Jak grać",
+  "en": "How to play",
+  "de": "Spielanleitung",
+  "zh": "玩法说明",
+  "cs": "Jak hrát",
+  "fr": "Comment jouer",
+  "it": "Come si gioca",
+  "ja": "遊び方",
+  "ko": "게임 방법",
+  "pt": "Como jogar",
+  "es": "Cómo jugar",
+  "uk": "Як грати"
  },
  "ControlsInGame": {
-  "pl": "Sterowanie podczas gry:",
-  "en": "Controls during the game:"
+  "pl": "Sterowanie w grze:",
+  "en": "Game controls:",
+  "de": "Steuerung im Spiel:",
+  "zh": "游戏操作：",
+  "cs": "Ovládání ve hře:",
+  "fr": "Commandes en jeu :",
+  "it": "Comandi di gioco:",
+  "ja": "ゲーム中の操作：",
+  "ko": "게임 조작:",
+  "pt": "Controlos durante o jogo:",
+  "es": "Controles durante el juego:",
+  "uk": "Керування в грі:"
  },
  "GameOption": {
   "pl": "Opcje gry",
-  "en": "Game Option"
+  "en": "Game Option",
+  "de": "Spieloptionen",
+  "zh": "游戏选项",
+  "cs": "Možnosti hry",
+  "fr": "Options du jeu",
+  "it": "Opzioni di gioco",
+  "ja": "ゲーム設定",
+  "ko": "게임 설정",
+  "pt": "Opções do jogo",
+  "es": "Opciones del juego",
+  "uk": "Налаштування гри"
  },
  "GameModifiers": {
   "pl": "Modyfikatory gry",
-  "en": "Game Modifiers"
+  "en": "Game Modifiers",
+  "de": "Spielmodifikatoren",
+  "zh": "游戏规则",
+  "cs": "Úpravy hry",
+  "fr": "Modificateurs",
+  "it": "Modificatori",
+  "ja": "ルール設定",
+  "ko": "게임 규칙",
+  "pt": "Modificadores",
+  "es": "Modificadores",
+  "uk": "Модифікатори гри"
  },
  "Start": {
   "pl": "START",
-  "en": "START"
+  "en": "START",
+  "de": "START",
+  "zh": "开始",
+  "cs": "START",
+  "fr": "DÉMARRER",
+  "it": "INIZIA",
+  "ja": "スタート",
+  "ko": "시작",
+  "pt": "INICIAR",
+  "es": "INICIAR",
+  "uk": "СТАРТ"
  },
  "Modifiers": {
   "pl": "MODYFIKATORY",
-  "en": "MODIFIERS"
+  "en": "MODIFIERS",
+  "de": "MODIFIKATOREN",
+  "zh": "规则",
+  "cs": "ÚPRAVY",
+  "fr": "MODIFICATEURS",
+  "it": "MODIFICATORI",
+  "ja": "ルール",
+  "ko": "규칙",
+  "pt": "MODIFICADORES",
+  "es": "MODIFICADORES",
+  "uk": "МОДИФІКАТОРИ"
  },
  "Help": {
   "pl": "POMOC",
-  "en": "HELP"
+  "en": "HELP",
+  "de": "HILFE",
+  "zh": "帮助",
+  "cs": "NÁPOVĚDA",
+  "fr": "AIDE",
+  "it": "AIUTO",
+  "ja": "ヘルプ",
+  "ko": "도움말",
+  "pt": "AJUDA",
+  "es": "AYUDA",
+  "uk": "ДОПОМОГА"
  },
  "Option": {
   "pl": "OPCJE",
-  "en": "OPTIONS"
+  "en": "OPTIONS",
+  "de": "OPTIONEN",
+  "zh": "选项",
+  "cs": "MOŽNOSTI",
+  "fr": "OPTIONS",
+  "it": "OPZIONI",
+  "ja": "設定",
+  "ko": "설정",
+  "pt": "OPÇÕES",
+  "es": "OPCIONES",
+  "uk": "ОПЦІЇ"
  },
  "Quit": {
   "pl": "WYJŚCIE",
@@ -203,15 +574,45 @@ const LANG_TEXT = {
  },
  "Back": {
   "pl": "WRÓĆ",
-  "en": "BACK"
+  "en": "BACK",
+  "de": "ZURÜCK",
+  "zh": "返回",
+  "cs": "ZPĚT",
+  "fr": "RETOUR",
+  "it": "INDIETRO",
+  "ja": "戻る",
+  "ko": "뒤로",
+  "pt": "VOLTAR",
+  "es": "ATRÁS",
+  "uk": "НАЗАД"
  },
  "PlayAgain": {
   "pl": "GRAJ PONOWNIE",
-  "en": "PLAY AGAIN"
+  "en": "PLAY AGAIN",
+  "de": "NOCHMAL",
+  "zh": "再玩一次",
+  "cs": "ZNOVU",
+  "fr": "REJOUER",
+  "it": "GIOCA ANCORA",
+  "ja": "もう一度",
+  "ko": "다시 하기",
+  "pt": "JOGAR OUTRA VEZ",
+  "es": "JUGAR DE NUEVO",
+  "uk": "ЗНОВУ"
  },
  "MainMenu": {
   "pl": "MENU GŁÓWNE",
-  "en": "MAIN MENU"
+  "en": "MAIN MENU",
+  "de": "HAUPTMENÜ",
+  "zh": "主菜单",
+  "cs": "HLAVNÍ MENU",
+  "fr": "MENU PRINCIPAL",
+  "it": "MENU PRINCIPALE",
+  "ja": "メインメニュー",
+  "ko": "메인 메뉴",
+  "pt": "MENU PRINCIPAL",
+  "es": "MENÚ PRINCIPAL",
+  "uk": "ГОЛОВНЕ МЕНЮ"
  },
  "TrueSingleLetter": {
   "pl": "P",
@@ -223,11 +624,31 @@ const LANG_TEXT = {
  },
  "DigitRange": {
   "pl": "Zakres cyfr",
-  "en": "Digit Range"
+  "en": "Digit Range",
+  "de": "Ziffernbereich",
+  "zh": "数字范围",
+  "cs": "Rozsah číslic",
+  "fr": "Plage des chiffres",
+  "it": "Intervallo cifre",
+  "ja": "数字の範囲",
+  "ko": "숫자 범위",
+  "pt": "Intervalo de dígitos",
+  "es": "Rango de dígitos",
+  "uk": "Діапазон цифр"
  },
  "HistoryCount": {
   "pl": "Ilość odgadniętych kodów: ",
-  "en": "Number of codes guessed: "
+  "en": "Number of codes guessed: ",
+  "de": "Angezeigte Versuche: ",
+  "zh": "显示的尝试数：",
+  "cs": "Zobrazené pokusy: ",
+  "fr": "Essais affichés : ",
+  "it": "Tentativi mostrati: ",
+  "ja": "表示する試行数：",
+  "ko": "표시할 시도 수: ",
+  "pt": "Tentativas mostradas: ",
+  "es": "Intentos mostrados: ",
+  "uk": "Показано спроб: "
  },
  "DebuggingModeEnabled": {
   "pl": "Tryb debugowania włączony",
@@ -235,30 +656,48 @@ const LANG_TEXT = {
  },
  "Yes": {
   "pl": "Tak",
-  "en": "Yes"
+  "en": "Yes",
+  "de": "Ja",
+  "zh": "是",
+  "cs": "Ano",
+  "fr": "Oui",
+  "it": "Sì",
+  "ja": "はい",
+  "ko": "예",
+  "pt": "Sim",
+  "es": "Sí",
+  "uk": "Так"
  },
  "No": {
   "pl": "Nie",
-  "en": "No"
+  "en": "No",
+  "de": "Nein",
+  "zh": "否",
+  "cs": "Ne",
+  "fr": "Non",
+  "it": "No",
+  "ja": "いいえ",
+  "ko": "아니요",
+  "pt": "Não",
+  "es": "No",
+  "uk": "Ні"
  }
 };
+// Języki w kolejności listy wyboru: [kod, nazwa własna, słowo "język" w tym języku]
+const LANGS = [['zh', '简体中文', '语言'], ['cs', 'Čeština', 'Jazyk'], ['en', 'English', 'Language'], ['fr', 'Français', 'Langue'],
+  ['de', 'Deutsch', 'Sprache'], ['it', 'Italiano', 'Lingua'], ['ja', '日本語', '言語'], ['ko', '한국어', '언어'], ['pl', 'Polski', 'Język'],
+  ['pt', 'Português', 'Idioma'], ['es', 'Español', 'Idioma'], ['uk', 'Українська', 'Мова']];
+const DOT_LANGS = ['en', 'zh', 'ja', 'ko'];     // kropka dziesiętna; pozostałe używają przecinka
 
 const Lang = {
-  id: 0,                       // 0 = English, 1 = Polski (tak jak LangOption w C#)
-  count: 2,
-  get(key) {
-    const e = LANG_TEXT[key];
-    return e ? (this.id === 1 ? e.pl : e.en) : key;
-  },
+  i: 2,
+  get code() { return LANGS[this.i][0]; },
+  setCode(c) { const k = LANGS.findIndex(l => l[0] === c); this.i = k < 0 ? 2 : k; },
+  get(key) { const e = LANG_TEXT[key]; return e ? (e[this.code] || e.en) : key; },
+  name() { const l = LANGS[this.i]; return l[2] + (this.code === 'zh' || this.code === 'ja' ? '：' : ': ') + l[1]; },
   bool(v) { return this.get(v ? 'Yes' : 'No'); },
-  // odpowiednik string.Format("{0:N1}") - separator dziesiętny zależny od języka
-  num(v, digits) {
-    const s = v.toFixed(digits);
-    return this.id === 1 ? s.replace('.', ',') : s;
-  },
-  format(key, value, digits) {
-    return this.get(key).replace(/\{0(?::N\d)?\}/, this.num(value, digits));
-  },
-  inc() { this.id = (this.id + 1) % this.count; },
-  dec() { this.id = (this.id + this.count - 1) % this.count; }
+  num(v, digits) { const s = v.toFixed(digits); return DOT_LANGS.includes(this.code) ? s : s.replace('.', ','); },
+  format(key, value, digits) { return this.get(key).replace(/\{0(?::N\d)?\}/, this.num(value, digits)); },
+  inc() { this.i = (this.i + 1) % LANGS.length; },
+  dec() { this.i = (this.i + LANGS.length - 1) % LANGS.length; }
 };
